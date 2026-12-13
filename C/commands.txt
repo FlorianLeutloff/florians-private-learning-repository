@@ -1,0 +1,4 @@
+
+
+# compile program:
+gcc (c-file) -o (outputname)
