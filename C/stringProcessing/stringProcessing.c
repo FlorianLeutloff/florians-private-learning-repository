@@ -16,8 +16,8 @@ size_t strlen(char *str) {
 }
 
 int countString(char *targetStr, char *searchStr) {
-    const char *target_ptr = targetStr;
-    const char *search_ptr = searchStr;
+    char *target_ptr = targetStr;
+    char *search_ptr = searchStr;
     int counter = 0;
     int matchCounter = 0;
     int searchLength = strlen(searchStr);
@@ -27,13 +27,17 @@ int countString(char *targetStr, char *searchStr) {
         }
         if(searchLength == matchCounter) {
             ++counter;
+            search_ptr = searchStr;
+            matchCounter = 0;
+            /*
             while(matchCounter > 0) {
                 printf("Wind the clock back \n");
                 printf("%c\n",*search_ptr);
                 printf("%d\n",matchCounter);
                 --search_ptr;
                 --matchCounter;
-            }    
+            }
+            */   
         }    
         if(*target_ptr == *search_ptr) {
             printf("Match found \n");
