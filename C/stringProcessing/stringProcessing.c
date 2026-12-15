@@ -51,6 +51,34 @@ int countString(char *targetStr, char *searchStr) {
     return counter;
 }
 
+char** split(char *targetStr, char *splitStr) {
+    char *target_ptr = targetStr;
+    char *search_ptr = searchStr;
+    //probably more efficient to bundle things into one
+    int occurence = countString(targetStr,splitStr);
+    int i = 0;
+    if(occurence > 0) {
+        ++occurence;
+    } else {
+        //return [][];
+    }
+    //incomplete
+    // char * means the size of a pointer, we'll have x-occurences each requiring a pointer to an Array
+    // char **result = malloc(occurence*sizeof(char *))
+
+    //Commit to preserve that original thought, merging countString and the split process into the same loop seems more reasonable
+    while(true) {
+        if(*target_ptr == '\0') {
+            break;
+        }
+
+
+
+
+    }
+    
+}
+
 
 
 
