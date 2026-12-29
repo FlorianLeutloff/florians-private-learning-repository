@@ -45,6 +45,9 @@ int countString(char *targetStr, char *searchStr) {
             printf("%d\n",matchCounter);
             ++matchCounter;
             ++search_ptr;
+        } else {
+            matchCounter = 0;
+            search_ptr = searchStr;
         }
         ++target_ptr;
     }
@@ -53,10 +56,12 @@ int countString(char *targetStr, char *searchStr) {
 
 char** split(char *targetStr, char *splitStr) {
     char *target_ptr = targetStr;
-    char *search_ptr = searchStr;
+    char *search_ptr = splitStr;
     //probably more efficient to bundle things into one
     int occurence = countString(targetStr,splitStr);
-    int i = 0;
+    int searchLength = strlen(searchStr);
+    int counter = 0, matchCounter = 0;
+    
     if(occurence > 0) {
         ++occurence;
     } else {
@@ -71,12 +76,64 @@ char** split(char *targetStr, char *splitStr) {
         if(*target_ptr == '\0') {
             break;
         }
-
-
-
-
+        if(searchLength == matchCounter) {
+            ++counter;
+            search_ptr = searchStr;
+            matchCounter = 0;
+            /*
+            while(matchCounter > 0) {
+                printf("Wind the clock back \n");
+                printf("%c\n",*search_ptr);
+                printf("%d\n",matchCounter);
+                --search_ptr;
+                --matchCounter;
+            }
+            */   
+        }    
+        if(*target_ptr == *search_ptr) {
+            printf("Match found \n");
+            printf("%c\n",*search_ptr);
+            printf("%d\n",matchCounter);
+            ++matchCounter;
+            ++search_ptr;
+        }
+        ++target_ptr;
     }
-    
+}
+
+int* findOccurences(char *targetStr, char *searchStr) {
+    char *target_ptr = targetStr;
+    char *search_ptr = searchStr;
+    int targetCount = countString(targetStr, searchStr);
+    int *indexArray = malloc(targetCount * sizeof(int));
+    int posCounter = 0;
+    int completionCounter = 0;
+    int matchCounter = 0;
+    int searchLength = strlen(searchStr);
+    while(true) {
+        if(*target_ptr == '\0') {
+            break;
+        }
+        if(searchLength == matchCounter) {
+            search_ptr = searchStr;
+            indexArray[completionCounter] = posCounter - matchCounter;
+            matchCounter = 0;
+            ++completionCounter;
+        }    
+        if(*target_ptr == *search_ptr) {
+            printf("Match found \n");
+            printf("%c\n",*search_ptr);
+            printf("%d\n",matchCounter);
+            ++matchCounter;
+            ++search_ptr;
+        } else {
+            matchCounter = 0;
+            search_ptr = searchStr;
+        }
+        ++target_ptr;
+        ++posCounter;
+    }
+    return counter;
 }
 
 
