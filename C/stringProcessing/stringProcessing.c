@@ -4,8 +4,13 @@
 
 
 
+struct intArray {
+    int len;
+    int *ptr;
+};
 
-size_t strlen(char *str) {
+
+size_t strlen2(char *str) {
     const char *char_ptr = str;
     while(true) {
         if(*char_ptr == '\0') {
@@ -20,7 +25,7 @@ int countString(char *targetStr, char *searchStr) {
     char *search_ptr = searchStr;
     int counter = 0;
     int matchCounter = 0;
-    int searchLength = strlen(searchStr);
+    int searchLength = strlen2(searchStr);
     while(true) {
         if(*target_ptr == '\0') {
             break;
@@ -59,7 +64,7 @@ char** split(char *targetStr, char *splitStr) {
     char *search_ptr = splitStr;
     //probably more efficient to bundle things into one
     int occurence = countString(targetStr,splitStr);
-    int searchLength = strlen(searchStr);
+    int searchLength = strlen2(searchStr);
     int counter = 0, matchCounter = 0;
     
     if(occurence > 0) {
@@ -92,16 +97,17 @@ char** split(char *targetStr, char *splitStr) {
     }
 }
 */
-int* findOccurences(char *targetStr, char *searchStr) {
+struct intArray findOccurences(char *targetStr, char *searchStr) {
     char *target_ptr = targetStr;
     char *search_ptr = searchStr;
     //Code doubling, but I dont know a convenient way to reserve my space for an unknown string.
     int targetCount = countString(targetStr, searchStr);
     int *indexArray = malloc(targetCount * sizeof(int));
+    struct intArray returnValue;
     int posCounter = 0;
     int completionCounter = 0;
     int matchCounter = 0;
-    int searchLength = strlen(searchStr);
+    int searchLength = strlen2(searchStr);
     while(true) {
         if(*target_ptr == '\0') {
             break;
@@ -126,7 +132,9 @@ int* findOccurences(char *targetStr, char *searchStr) {
         ++posCounter;
     }
 
-    return indexArray;
+    returnValue.len = targetCount;
+    returnValue.ptr = indexArray;
+    return returnValue;
 }
 
 
@@ -141,12 +149,12 @@ int main() {
     printf("Count: \n");
     printf("%d\n",count);
 
-    int *index_array = findOccurences(str,search);
+    struct intArray index_array = findOccurences(str,search);
 
     int i;
     printf("Index_array: \n");
-    for (i = 0; i < count; i++) {
-        printf("%d\n", index_array[i]);
+    for (i = 0; i < index_array.len; i++) {
+        printf("%d\n", index_array.ptr[i]);
     }
 
 
