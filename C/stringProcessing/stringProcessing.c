@@ -53,7 +53,7 @@ int countString(char *targetStr, char *searchStr) {
     }
     return counter;
 }
-
+/*
 char** split(char *targetStr, char *splitStr) {
     char *target_ptr = targetStr;
     char *search_ptr = splitStr;
@@ -80,15 +80,6 @@ char** split(char *targetStr, char *splitStr) {
             ++counter;
             search_ptr = searchStr;
             matchCounter = 0;
-            /*
-            while(matchCounter > 0) {
-                printf("Wind the clock back \n");
-                printf("%c\n",*search_ptr);
-                printf("%d\n",matchCounter);
-                --search_ptr;
-                --matchCounter;
-            }
-            */   
         }    
         if(*target_ptr == *search_ptr) {
             printf("Match found \n");
@@ -100,10 +91,11 @@ char** split(char *targetStr, char *splitStr) {
         ++target_ptr;
     }
 }
-
+*/
 int* findOccurences(char *targetStr, char *searchStr) {
     char *target_ptr = targetStr;
     char *search_ptr = searchStr;
+    //Code doubling, but I dont know a convenient way to reserve my space for an unknown string.
     int targetCount = countString(targetStr, searchStr);
     int *indexArray = malloc(targetCount * sizeof(int));
     int posCounter = 0;
@@ -133,7 +125,8 @@ int* findOccurences(char *targetStr, char *searchStr) {
         ++target_ptr;
         ++posCounter;
     }
-    return counter;
+
+    return indexArray;
 }
 
 
@@ -141,11 +134,20 @@ int* findOccurences(char *targetStr, char *searchStr) {
 
 int main() {
 
-    char str[] = "4+4+4";
-    char search[] = "4+";
-    int i = 0;
-    i = countString(str,search);
-    printf("%d\n",i);
+    char str[] = "4+6d+3+3+4+4+8+9+4";
+    char search[] = "+";
+    int count = 0;
+    count = countString(str,search);
+    printf("Count: \n");
+    printf("%d\n",count);
+
+    int *index_array = findOccurences(str,search);
+
+    int i;
+    printf("Index_array: \n");
+    for (i = 0; i < count; i++) {
+        printf("%d\n", index_array[i]);
+    }
 
 
 
