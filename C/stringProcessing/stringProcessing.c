@@ -45,9 +45,9 @@ int countString(char *targetStr, char *searchStr) {
             */   
         }    
         if(*target_ptr == *search_ptr) {
-            printf("Match found \n");
-            printf("%c\n",*search_ptr);
-            printf("%d\n",matchCounter);
+            //printf("Match found \n");
+            //printf("%c\n",*search_ptr);
+            //printf("%d\n",matchCounter);
             ++matchCounter;
             ++search_ptr;
         } else {
@@ -119,9 +119,9 @@ struct intArray findOccurences(char *targetStr, char *searchStr) {
             ++completionCounter;
         }    
         if(*target_ptr == *search_ptr) {
-            printf("Match found \n");
-            printf("%c\n",*search_ptr);
-            printf("%d\n",matchCounter);
+            //printf("Match found \n");
+            //printf("%c\n",*search_ptr);
+            //printf("%d\n",matchCounter);
             ++matchCounter;
             ++search_ptr;
         } else {
