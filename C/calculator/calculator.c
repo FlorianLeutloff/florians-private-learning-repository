@@ -19,6 +19,8 @@ int add(int a, int b) {
     return a + b;
 }
 
+
+//Dont use this when continueing tomorrow, go back to atoi or a different str to int method
 int stringToInt(char* str) {
     printf("STRINT-1\n");
     int length = strlen(str)-2;
