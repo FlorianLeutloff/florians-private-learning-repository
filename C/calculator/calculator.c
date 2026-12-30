@@ -1,9 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-
-
-
-
+#include <stdlib.h> 
 
 
 int exponent(int a, int b) {
@@ -18,23 +15,32 @@ int exponent(int a, int b) {
     return result;
 }
 
-
+int add(int a, int b) {
+    return a + b;
+}
 
 int stringToInt(char* str) {
+    printf("STRINT-1\n");
     int length = strlen(str)-2;
-    printf("%d\n",length);
+    printf("StrLen %d\n", length);
+    printf("STRINT-2\n");
     int result = 0;
+    printf("STRINT-3\n");
     int integerChar = 0;
-
+    printf("STRINT-4\n");
+    if(length < 0) {
+        return (int)*str - 48;
+    }
     while(length > 0) {
-        printf("Char in question: %c\n",*str);
+        printf("STRINT-5\n");
         integerChar = *str - 48;
-        printf("integerChar: %d\n",integerChar);
+        printf("STRINT-6\n");
         result = result + (integerChar * exponent(10, length));
-        printf("chartoInt: %d\n",(int)*str);
-        printf("result: %d\n",result);
+        printf("STRINT-7\n");
         ++str;
+        printf("STRINT-8\n");
         --length;
+        printf("STRINT-9\n");
     }
     return result;
 
@@ -42,19 +48,27 @@ int stringToInt(char* str) {
 }
 
 
-
-
-
 int main() {
-    char input[100];
+    char input[] = "4+4";
+    int output = 0;
 
-    printf("Equation: \n");
-    fgets(input, sizeof(input), stdin);
-
-    int output = stringToInt(input) + 4;
-
-
-    printf("%d\n", output);
+     //printf("Equation: \n");
+    //fgets(input, sizeof(input), stdin);
+    char *myPtr = strtok(input, "+");
+    while (myPtr != NULL) {
+        printf("CurrentString: %s\n", myPtr);
+        printf("TEST 1\n");
+        myPtr = strtok(NULL, "+");
+        printf("TEST 2\n");
+        printf("ATOI: %d\n", stringToInt(myPtr));
+        output = add(output, stringToInt(myPtr));
+        //Atoi is causing SIGSEGV errors
+        //printf("ATOI: %d\n", atoi(myPtr));
+        //output = add(output, atoi(myPtr));
+        printf("TEST 3\n");
+        printf("Result: %d\n", output);
+    }
+    printf("Equation_result: %d\n", output);
 
 
 }
