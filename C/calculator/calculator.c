@@ -23,14 +23,14 @@ int add(int a, int b) {
 //Dont use this when continueing tomorrow, go back to atoi or a different str to int method
 int stringToInt(char* str) {
     printf("STRINT-1\n");
-    int length = strlen(str)-2;
+    int length = strlen(str)-1;
     printf("StrLen %d\n", length);
     printf("STRINT-2\n");
     int result = 0;
     printf("STRINT-3\n");
     int integerChar = 0;
     printf("STRINT-4\n");
-    if(length < 0) {
+    if(length <= 0) {
         return (int)*str - 48;
     }
     while(length > 0) {
@@ -51,7 +51,7 @@ int stringToInt(char* str) {
 
 
 int main() {
-    char input[] = "4+4";
+    char input[] = "4+4+40";
     int output = 0;
 
      //printf("Equation: \n");
@@ -59,15 +59,15 @@ int main() {
     char *myPtr = strtok(input, "+");
     while (myPtr != NULL) {
         printf("CurrentString: %s\n", myPtr);
-        printf("TEST 1\n");
+        printf("TEST 1\n");        
+        //problem was that strtok came before add and atoi, strtok returns null at some point which is also the breakpoint for the loop.
+        //atoi cannot deal with null and neither can add. SIGSEGV relating to a null value/pointer, dereferencing a nullpointer?
+        output = add(output, atoi(myPtr));
         myPtr = strtok(NULL, "+");
-        printf("TEST 2\n");
-        printf("ATOI: %d\n", stringToInt(myPtr));
-        output = add(output, stringToInt(myPtr));
         //Atoi is causing SIGSEGV errors
         //printf("ATOI: %d\n", atoi(myPtr));
         //output = add(output, atoi(myPtr));
-        printf("TEST 3\n");
+        printf("TEST 2\n");
         printf("Result: %d\n", output);
     }
     printf("Equation_result: %d\n", output);
